@@ -6,6 +6,17 @@ from app.schema import UserIn, BaseResponse, UserListOut
 
 app = FastAPI()
 
+DATA_DIR = "app/data"
+DATA_FILE = os.path.join(DATA_DIR, "users.json")
+
+# Ensure directory exists
+os.makedirs(DATA_DIR, exist_ok=True)
+
+# Ensure file exists
+if not os.path.exists(DATA_FILE):
+    with open(DATA_FILE, "w") as f:
+        json.dump([], f)
+
 
 @app.get("/")
 async def index():
